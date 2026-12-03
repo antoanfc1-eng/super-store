@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUPER STORE</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><img class="logo" src="/logo.webp" alt="SUPER"><span>SUPER <small>STORE</small></span></a>
+  <nav><a href="#home">الرئيسية</a><a href="#products">جميع المنتجات</a><a href="#products" data-nav-filter="سيارة">السيارات</a><a href="#products" data-nav-filter="شخصية">الشخصيات</a><a href="#products" data-nav-filter="هليات">هليات</a><a href="#products" data-nav-filter="فتح عصابة">فتح عصابة</a></nav>
+  <div class="head-actions"><button id="loginBtn" class="outline">دخول الإدارة</button><button id="cartBtn" class="outline">السلة <b id="cartCount">0</b></button></div>
+</header>
+<main>
+<section id="home" class="hero"><div class="hero-shade"></div><div class="hero-content"><p class="eyebrow">SUPER CFW • ROLEPLAY</p><h1>عالمك يبدأ من <span>SUPER</span></h1><p>وجهتك لسيارات وشخصيات وخدمات FiveM</p><a class="primary" href="#products">تصفح المنتجات</a></div></section>
+<section class="section" id="products"><div class="section-head"><div><p class="eyebrow">SUPER COLLECTION</p><h2>منتجات وخدمات SUPER</h2></div><input id="search" placeholder="ابحث عن منتج..."></div>
+<div class="filters"><button class="filter active" data-filter="الكل">الكل</button><button class="filter" data-filter="سيارة">السيارات</button><button class="filter" data-filter="شخصية">الشخصيات</button><button class="filter" data-filter="هليات">هليات</button><button class="filter" data-filter="فتح عصابة">فتح عصابة</button></div>
+<div id="productGrid" class="grid"><p class="muted">جاري تحميل المنتجات...</p></div></section>
+<section id="admin" class="section admin hidden"><div class="section-head"><div><p class="eyebrow">CONTROL PANEL</p><h2>إدارة المتجر</h2></div><span class="permission">مخصص للرتب المصرح لها</span></div>
+<div class="admin-tabs"><button class="admin-tab active" data-admin-tab="products">إدارة المنتجات</button><button class="admin-tab" data-admin-tab="orders">الطلبات <b id="ordersCount">0</b></button></div>
+<div id="productsAdmin"><form id="productForm" class="form"><label>نوع المنتج<select name="category" required><option value="سيارة">سيارة</option><option value="شخصية">شخصية</option><option value="هليات">هليات</option><option value="فتح عصابة">فتح عصابة</option></select></label><label>اسم المنتج<input name="name" maxlength="100" placeholder="اسم المنتج" required></label><label>السعر (ريال سعودي)<input name="price" type="number" min="0" step="0.01" placeholder="100" required></label><label class="upload">صورة المنتج<input name="image" type="file" accept="image/png,image/jpeg,image/webp" required><small>JPG أو PNG أو WEBP — الحد الأقصى 5MB</small></label><button class="primary" type="submit">حفظ المنتج</button><p id="formMessage" class="muted"></p></form></div>
+<div id="ordersAdmin" class="hidden"><div class="orders-head"><h3>طلبات العملاء</h3><button id="refreshOrders" class="outline">تحديث الطلبات</button></div><div id="ordersList" class="orders-list"><p class="muted">اضغط تحديث الطلبات.</p></div></div>
+</section>
+</main>
+<footer><span class="brand"><img class="logo small-logo" src="/logo.webp" alt="SUPER"> SUPER STORE</span><p>© SUPER CFW — جميع الحقوق محفوظة</p></footer>
+<div id="modal" class="modal hidden"><div class="modal-card"><button id="closeModal" class="close">×</button><div id="modalBody"></div></div></div>
+<script src="/app.js"></script>
+</body></html>
